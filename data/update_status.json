@@ -1,14 +1,14 @@
 {
-  "checked_at_utc": "2026-12-06T20:36:30.938727+00:00",
-  "target_date": "2026-12-06",
+  "checked_at_utc": "2026-12-06T22:26:17.372783+00:00",
+  "target_date": "2026-12-07",
   "event": "schedule",
   "steps": {
-    "CALENDAR": "closed",
+    "CALENDAR": "unknown",
     "TICKERS": "skipped",
-    "VALIDATE": "skipped",
-    "DASHBOARD": "skipped",
+    "VALIDATE": "success",
+    "DASHBOARD": "failure",
     "ARCHIVE": "skipped",
     "PUBLISH": "skipped"
   },
-  "actions_run_url": "https://github.com/angel92051400-code/my-market-breadth/actions/runs/47698679817"
+  "actions_run_url": "https://github.com/angel92051400-code/my-market-breadth/actions/runs/47709771470"
 }

@@ -59,7 +59,7 @@ def resolve_target_date(now: datetime, *, event_name: str = "",
                         requested_date: str = "") -> date:
     """Use the session intended by a delayed scheduled job, not its start day.
 
-    On a scheduled job starting after midnight before 06:00 Asia/Taipei,
+    On a scheduled job starting after midnight before 12:00 Asia/Taipei,
     the target is yesterday: Yahoo's previous exchange session just closed.
     Manual backfill is explicit, never inferred from a weekend.
     """
@@ -69,7 +69,7 @@ def resolve_target_date(now: datetime, *, event_name: str = "",
         if candidate > today or (today - candidate).days > 7:
             raise ValueError("補價日期只能是今天或前7日內，不能使用未來日期")
         return candidate
-    if event_name == "schedule" and now.hour < 6:
+    if event_name == "schedule" and now.hour < 12:
         return today - timedelta(days=1)
     return today
 

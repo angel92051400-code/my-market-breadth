@@ -367,7 +367,7 @@ main{max-width:1480px;margin:0 auto;padding:22px 18px 38px} .header{display:flex
 .header h1{font-size:22px;margin:0 0 6px}.meta{font-size:13px;color:var(--muted)}.tag{border:1px solid #4a515f;border-radius:6px;padding:4px 8px;color:#ced4de;font-size:12px;margin-right:8px}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.card{background:var(--card);border-radius:12px;padding:16px;min-height:125px}.card .label{font-size:13px;color:#bdc5d0;margin-bottom:7px}.card .value{font-size:29px;letter-spacing:-.8px;font-weight:700}.card .delta{font-size:14px;margin-left:8px}.card .note{font-size:12px;line-height:1.5;color:var(--muted);margin-top:5px}.up{color:var(--red)}.down{color:var(--green)}
 .toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:12px 0}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.controls label{font-size:13px;color:#b5bdca}.controls select,.controls input,.controls button{color:#e9edf3;background:#222730;border:1px solid #454c59;border-radius:7px;font-size:13px;padding:7px 9px;min-height:34px}.controls button{cursor:pointer}.controls button.active{background:#32465d;border-color:#69a8ee}.switches{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}.switches label{font-size:12px;color:#c0c8d3;cursor:pointer}
-.chart-wrap{position:relative;width:100%}#chart{width:100%;height:740px}#crosshair{pointer-events:none;display:none;position:absolute;top:0;left:0;width:0;border-left:1px dashed rgba(222,233,247,.75);z-index:8;box-shadow:0 0 2px #000}.fib-controls select{color:#e9edf3;background:#222730;border:1px solid #454c59;border-radius:6px;padding:4px;font-size:12px}.controls button:disabled{opacity:.45;cursor:not-allowed}.hint{color:#8f9bab;font-size:12px;margin:8px 2px 14px}.panel{border:1px solid #292f39;background:#1b1f27;border-radius:12px;padding:16px;margin-top:14px}.panel h2{font-size:15px;font-weight:600;margin:0 0 12px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric .m-label{font-size:12px;color:#b9c3d0}.metric .m-value{font-size:21px;font-weight:700;margin-top:4px}.foot{font-size:12px;color:#98a2b2;line-height:1.7;margin-top:12px}.warning{color:#f4be6a}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;color:#b6c0cc;font-size:12px}.dot{display:inline-block;height:9px;width:9px;border-radius:100%;margin-right:5px}
+.chart-wrap{position:relative;width:100%}#chart{width:100%;height:740px}#crosshair{pointer-events:none;display:none;position:absolute;top:0;left:0;width:0;border-left:1px dashed rgba(222,233,247,.75);z-index:8;box-shadow:0 0 2px #000}#crosshair-values{display:none;pointer-events:none;position:absolute;top:0;left:0;z-index:12;padding:8px 11px;background:rgba(25,30,40,.95);border:1px solid #5a6475;border-radius:7px;color:#f4f6fc;font-size:12px;line-height:1.6;white-space:pre-line;min-width:150px;box-shadow:0 3px 12px #0008}.fib-controls select{color:#e9edf3;background:#222730;border:1px solid #454c59;border-radius:6px;padding:4px;font-size:12px}.controls button:disabled{opacity:.45;cursor:not-allowed}.hint{color:#8f9bab;font-size:12px;margin:8px 2px 14px}.panel{border:1px solid #292f39;background:#1b1f27;border-radius:12px;padding:16px;margin-top:14px}.panel h2{font-size:15px;font-weight:600;margin:0 0 12px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric .m-label{font-size:12px;color:#b9c3d0}.metric .m-value{font-size:21px;font-weight:700;margin-top:4px}.foot{font-size:12px;color:#98a2b2;line-height:1.7;margin-top:12px}.warning{color:#f4be6a}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;color:#b6c0cc;font-size:12px}.dot{display:inline-block;height:9px;width:9px;border-radius:100%;margin-right:5px}
 @media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}#chart{height:700px}}@media(max-width:560px){main{padding:12px 9px}.cards{gap:8px}.card{padding:12px;min-height:120px}.card .value{font-size:22px}.toolbar{flex-direction:column}#chart{height:630px}.header h1{font-size:18px}.metrics{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><main>
 <div class="header"><div><h1>台股市場寬度監測</h1><div><span class="tag" id="mood">讀取中</span><span class="meta" id="streak-head"></span></div></div><div class="meta" id="asof"></div></div>
@@ -382,7 +382,7 @@ main{max-width:1480px;margin:0 auto;padding:22px 18px 38px} .header{display:flex
  <div class="controls"><label for="us-select">美股對照</label><select id="us-select"><option value="none">不顯示</option><option value="S&P 500">S&P 500（報酬%）</option><option value="Nasdaq-100">Nasdaq-100（報酬%）</option></select><label for="primary">台股寬度</label><select id="primary"><option value="640">前 640 大</option><option value="300">前 300 大</option><option value="all">全市場</option></select><label for="taiex-scale">加權指數尺度</label><select id="taiex-scale"><option value="auto" selected>自動縮放</option><option value="30000">30,000 點起</option><option value="full">完整歷史範圍</option></select></div>
 </div>
 <div class="switches"><label><input type="checkbox" id="show300"/> 前 300 大</label><label><input type="checkbox" id="show640" checked/> 前 640 大</label><label><input type="checkbox" id="showall"/> 全市場</label><label><input type="checkbox" id="taiexbb"/> 大盤布林通道</label><label><input type="checkbox" id="breadthbb"/> 市場寬度布林通道</label><label><input type="checkbox" id="heat" checked/> 過熱 50/60%</label><label><input type="checkbox" id="cold" checked/> 過冷 10/20%</label><label><input type="checkbox" id="newbars" checked/> 新高－新低柱狀</label><label><input type="checkbox" id="fib"/> 費波那契回撤線</label><label class="fib-controls" for="fibdir">波段方向 <select id="fibdir"><option value="auto">自動（依高低點先後）</option><option value="up">上漲波段</option><option value="down">下跌波段</option></select></label></div>
-<div class="chart-wrap" id="chart-wrap"><div id="chart"></div><div id="crosshair" aria-hidden="true"></div></div><div class="hint" id="chart-hint">拖曳圖表可縮放、移動；滑鼠參考線會穿過主圖與兩個獨立副圖；日期切換時三圖同步。 日期軸會略過週末、國定假日及沒有交易的日期；若交易日股價覆蓋率不足 95%，市場寬度會留空而非顯示假的 0%／100%。費波那契以所選日期區間的大盤最高／最低點自動計算，僅是可能價位，不是買賣保證。K 線與市場寬度共用日期軸，左右 Y 軸分別顯示股價點數及市場寬度百分比。加權指數尺度可選自動縮放、30,000 點起或完整歷史範圍；若所選日期的股價低於 30,000 點，固定下限模式將裁切該部分 K 線。美股線為指數累積報酬（非美股市場寬度），使用獨立 Y 軸。</div>
+<div class="chart-wrap" id="chart-wrap"><div id="chart"></div><div id="crosshair" aria-hidden="true"></div><div id="crosshair-values" aria-hidden="true"></div></div><div class="hint" id="chart-hint">拖曳圖表可縮放、移動；滑鼠參考線會穿過主圖與兩個獨立副圖，並顯示所選日期前 300 大、前 640 大與全市場的市場寬度；日期切換時三圖同步。 日期軸會略過週末、國定假日及沒有交易的日期；若交易日股價覆蓋率不足 95%，市場寬度會留空而非顯示假的 0%／100%。費波那契以所選日期區間的大盤最高／最低點自動計算，僅是可能價位，不是買賣保證。K 線與市場寬度共用日期軸，左右 Y 軸分別顯示股價點數及市場寬度百分比。加權指數尺度可選自動縮放、30,000 點起或完整歷史範圍；若所選日期的股價低於 30,000 點，固定下限模式將裁切該部分 K 線。美股線為指數累積報酬（非美股市場寬度），使用獨立 Y 軸。</div>
 <div class="panel"><h2>門檻與歷史脈絡 <span class="meta" id="coverage"></span></h2><div class="metrics"><div class="metric"><div class="m-label">距過熱門檻（640 大 ≥50%）</div><div class="m-value" id="hotgap">--</div></div><div class="metric"><div class="m-label">距過冷門檻（640 大 ≤20%）</div><div class="m-value" id="coldgap">--</div></div><div class="metric"><div class="m-label">近 250 交易日過熱次數</div><div class="m-value" id="hotcount">--</div></div><div class="metric"><div class="m-label">近 250 交易日過冷次數</div><div class="m-value" id="coldcount">--</div></div></div>
 <div class="foot" id="details"></div></div>
 </main><script id="market-data" type="application/json">__DATA__</script>
@@ -432,7 +432,7 @@ const missingWeekdays=(()=>{
 })();
 const calendarBreaks=[{bounds:['sat','mon']},{values:missingWeekdays}];
 const C={bg:'#14171d',grid:'#343a43',fg:'#a9b4c5',green:'#25cf83',red:'#ff626b',blue:'#49a6ff'};
-const chart=$('chart'),crosshair=$('crosshair'),wrap=$('chart-wrap');
+const chart=$('chart'),crosshair=$('crosshair'),crosshairValues=$('crosshair-values'),wrap=$('chart-wrap');
 let drawing=false,handlersBound=false;
 const clampDate=d=>d<D.dates[0]?D.dates[0]:d>D.dates[last]?D.dates[last]:d;
 function uiRange(){ $('start').value=currentStart; $('end').value=currentEnd; for(const [id] of [['d1m'],['d3m'],['d6m'],['d1y'],['dall']])$(id).classList.remove('active'); }
@@ -489,7 +489,7 @@ function fibonacci(){
   }));
   return {lvls,direction,highest,lowest};
 }
-function hideCrosshair(){crosshair.style.display='none';}
+function hideCrosshair(){crosshair.style.display='none';crosshairValues.style.display='none';}
 function drawCrosshair(evt){
   if(!evt||!evt.points||!evt.points.length||!chart._fullLayout)return;
   const lay=chart._fullLayout;
@@ -508,6 +508,23 @@ function drawCrosshair(evt){
   crosshair.style.top=`${y0}px`;
   crosshair.style.height=`${Math.max(0,y1-y0)}px`;
   crosshair.style.display='block';
+  // Show daily breadth for every universe at the crosshair date,
+  // independently of which breadth traces the user enabled.
+  const day=String(date instanceof Date?date.toISOString():date).slice(0,10);
+  const i=D.dates.indexOf(day);
+  if(i<0){crosshairValues.style.display='none';return;}
+  const lines=[day];
+  for(const [key,name] of [['300','前 300 大'],['640','前 640 大'],['all','全市場']]){
+    const series=pct(key);
+    const value=series&&series.values?series.values[i]:null;
+    lines.push(name+'：'+(value==null||!Number.isFinite(Number(value))?'缺值':fmt(value,2)+'%'));
+  }
+  crosshairValues.textContent=lines.join('\n');
+  crosshairValues.style.display='block';
+  // Keep the readout within the chart when hovering close to its right edge.
+  const tipWidth=crosshairValues.offsetWidth;
+  crosshairValues.style.left=Math.max(4,Math.min(x+14,wrap.clientWidth-tipWidth-4))+'px';
+  crosshairValues.style.top=Math.max(4,y0+8)+'px';
 }
 function syncZoom(evt){
   if(!evt||drawing)return;

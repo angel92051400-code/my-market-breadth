@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/update.yml'
+      - 'main.py'
+      - 'market_calendar.py'
   schedule:
     # Taipei 15:17; official TWSE calendar handles weekends and national holidays.
     - cron: '17 7 * * *'
